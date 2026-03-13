@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: spring-ai-structured-outputs
+  ai:
+    openai:
+      # Docker AI Model Runner - OpenAI-compatible local endpoint
+      # Docker AI Model Runner exposes OpenAI-compatible API at /engines/llama.cpp/v1
+      # Spring AI appends /v1/chat/completions automatically (see completions-path default),
+      # so base-url must NOT include the /v1 suffix.
+      base-url: http://localhost:12434/engines/llama.cpp
+      api-key: unused
+      chat:
+        options:
+          model: ai/llama3.2
+          temperature: 0.1
+          max-tokens: 2048
+
+logging:
+  level:
+    com.example.ai: DEBUG
+    org.springframework.ai: INFO
